@@ -82,9 +82,34 @@ g++ -o root-finders main.o roots.o
 ```shell
 cd tests
 g++ -c test_roots.cpp -I../roots
-g++ -o test_roots test_roots.o -lgtest -lgtest_main
+g++ -o test_roots test_roots.o ../roots.o -lgtest -lgtest_main
 ./test_roots
 ```
 
 Add `-V` for verbose testing
 Add `--output-on-failure` for information on failed tests
+
+### Installing GoogleTest
+
+If the test program won't compile or link, it may be because GoogleTest is not
+installed on your system. If you want to install GoogleTest, follow the
+instructions below:
+
+1. Clone the GoogleTest GitHub repository into a local directory:
+
+```
+git clone https://github.com/google/googletest.git -b v1.18.0
+cd googletest
+```
+
+2. Build and install:
+
+```
+mkdir build && cd build
+cmake ..
+make -j$(nproc)
+sudo make install
+```
+
+**Note**: if `cmake` is not installed: `sudo apt install cmake`
+
